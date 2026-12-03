@@ -43,4 +43,31 @@ iframe{border:0;width:100%;height:100%;display:block}
   setTimeout(hide,MAX);
 })();
 </script>
+<script>
+/* SIMAD - jembatan clipboard untuk koordinat peta.
+   Aplikasi berjalan di dalam iframe Apps Script sehingga Chrome tidak menampilkan izin clipboard di sana.
+   Halaman induk ini yang meminta izin, lalu mengirim koordinat yang disalin dari Google Maps ke aplikasi. */
+(function(){
+  var base=null,waiting=false,koordinat=/-?\d{1,3}\.\d+\s*[,;\s]\s*-?\d{1,3}\.\d+/;
+  function turunan(w,d,out){try{for(var i=0;i<w.length&&i<8;i++){var c=w[i];out.push(c);if(d>0)turunan(c,d-1,out)}}catch(e){}return out}
+  function kirim(teks){
+    var f=document.getElementById('app')||document.querySelector('iframe');
+    if(!f||!f.contentWindow)return;
+    [f.contentWindow].concat(turunan(f.contentWindow,3,[])).forEach(function(w){try{w.postMessage({simad:'clip',text:teks},'*')}catch(e){}});
+  }
+  async function baca(){try{return await navigator.clipboard.readText()}catch(e){return null}}
+  /* aplikasi memberi tahu saat "Buka Peta" diklik -> isi clipboard saat itu dicatat sebagai pembanding */
+  window.addEventListener('message',async function(e){
+    if(e.data&&e.data.simad==='map-open'){waiting=true;base=await baca()}
+  });
+  /* saat pengguna kembali dari Google Maps: bila clipboard berisi koordinat baru, kirim ke aplikasi */
+  async function kembali(){
+    if(!waiting)return;
+    var t=await baca();
+    if(t&&koordinat.test(t)&&t!==base){waiting=false;kirim(t)}
+  }
+  window.addEventListener('focus',function(){setTimeout(kembali,300)});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(kembali,300)});
+})();
+</script>
 </body></html>
