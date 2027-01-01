@@ -1,3 +1,4 @@
+[Uploading README (1).md…]()
 # SIMAD Baleharjo — aplikasi penuh di Vercel
 
 Aplikasi sekarang berjalan langsung di Vercel (bukan iframe). Google Apps Script hanya menjadi
@@ -28,8 +29,12 @@ Aplikasi sekarang berjalan langsung di Vercel (bukan iframe). Google Apps Script
 3. Buka `https://simad-baleharjo.vercel.app`, masuk memakai password tadi.
 
 ## Catatan penting
-- **Login:** sesi berlaku 30 hari per perangkat. Mengganti `SIMAD_PASSWORD` otomatis mengeluarkan semua perangkat.
-  Tombol **⎋ Keluar** ada di kanan atas. Setelah 10 kali salah password, login dikunci sekitar 10 menit.
+- **Login:** sesi berlaku 30 hari per perangkat. Tombol **⎋ Keluar** ada di kanan atas. Setelah 10 kali salah password, login dikunci sekitar 10 menit.
+- **Ganti password:** cukup dari menu **Pengaturan → tab Ganti Password** (butuh password lama, minimal 8 karakter).
+  Perangkat lain yang sedang masuk otomatis diminta login ulang; perangkat yang dipakai mengganti tetap masuk.
+  `SIMAD_PASSWORD` di Script properties hanya dipakai untuk password awal (atau bila lupa password: edit nilainya di sana).
+- **Kecepatan:** login sudah membawa data awal sekaligus, data mulai diambil sejak halaman dibuka, dan pembacaan spreadsheet dipersingkat.
+  Setelah login pertama, pembukaan berikutnya langsung menampilkan data tersimpan lalu diperbarui di latar belakang.
 - **Alamat Apps Script tidak lagi menampilkan aplikasi.** Membukanya langsung hanya menampilkan status API.
   Untuk kembali ke cara lama sementara, tambahkan Script property `SIMAD_LEGACY` = `1` (dan pastikan berkas HTML lama masih ada).
 - **Data aman:** Spreadsheet, folder Drive arsip PDF dan foto tetap yang lama.
